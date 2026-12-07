@@ -1,0 +1,18 @@
+@startuml
+start
+:Studentul accesează secțiunea "Raport Săptămânal";
+:Selectează intervalul săptămânal dorit;
+:Sistemul verifică sesiunea și decriptează datele (AES-256);
+if (Există tranzacții în interval?) then (da)
+  :Calculează Total Intrări, Total Ieșiri și Economii Nete;
+  :Generează graficul de evoluție și concluziile automate;
+  if (Dorește export PDF / CSV?) then (da)
+    :Generează și descarcă fișierul raportului;
+  else (nu)
+    :Menține raportul afișat în aplicație;
+  endif
+else (nu)
+  :Afișează mesaj "Fără tranzacții în perioada aleasă";
+endif
+stop
+@enduml
